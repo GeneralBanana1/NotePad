@@ -171,6 +171,11 @@ public class NotesList extends ListActivity {
         if (mShowOnlyTodos) {
             selectionBuilder.append(NotePad.Notes.COLUMN_NAME_IS_TODO)
                     .append(" = 1")
+                    .append(" AND ")
+                    // 只显示未完成的待办事项
+                    .append(NotePad.Notes.COLUMN_NAME_TODO_STATUS)
+                    .append(" = ")
+                    .append(NotePad.TODO_STATUS_NOT_STARTED)
                     .append(" AND ");
         }
 

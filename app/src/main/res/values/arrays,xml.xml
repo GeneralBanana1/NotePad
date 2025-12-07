@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 优先级选项 -->
+    <string-array name="priority_options">
+        <item>低优先级</item>
+        <item>中优先级</item>
+        <item>高优先级</item>
+    </string-array>
+
+    <string-array name="priority_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <!-- 筛选选项 -->
+    <string-array name="filter_options">
+        <item>全部</item>
+        <item>笔记</item>
+        <item>待办事项</item>
+        <item>未完成待办</item>
+        <item>已完成待办</item>
+    </string-array>
+</resources>

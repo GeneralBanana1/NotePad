@@ -24,7 +24,7 @@
 
     <application android:icon="@drawable/app_notes"
         android:label="@string/app_name"
-    >
+        >
         <provider android:name="NotePadProvider"
             android:authorities="com.google.provider.NotePad"
             android:exported="true">
@@ -54,7 +54,7 @@
             android:theme="@android:style/Theme.Holo.Light"
             android:screenOrientation="sensor"
             android:configChanges="keyboardHidden|orientation"
-        >
+            >
             <!-- This filter says that we can view or edit the data of
                  a single note -->
             <intent-filter android:label="@string/resolve_edit">
@@ -111,6 +111,14 @@
                 <action android:name="android.intent.action.CREATE_LIVE_FOLDER" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+        </activity>
+
+        <!-- 新增：分类管理Activity -->
+        <activity android:name="CategoriesActivity"
+            android:label="@string/title_categories"
+            android:theme="@android:style/Theme.Holo.Light"
+            android:screenOrientation="portrait">
+            <!-- 注意：此Activity不设置intent-filter，因为它只能从应用内部启动 -->
         </activity>
 
     </application>

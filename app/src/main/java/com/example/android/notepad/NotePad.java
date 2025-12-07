@@ -1,154 +1,266 @@
-/*
- * Copyright (C) 2007 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.example.android.notepad;
 
 import android.net.Uri;
 import android.provider.BaseColumns;
 
 /**
- * Defines a contract between the Note Pad content provider and its clients. A contract defines the
- * information that a client needs to access the provider as one or more data tables. A contract
- * is a public, non-extendable (final) class that contains constants defining column names and
- * URIs. A well-written client depends only on the constants in the contract.
+ * 定义Note Pad内容提供器与其客户端之间的契约。
+ * 契约定义了客户端访问提供器所需的信息，这些信息可以作为一个或多个数据表。
+ * 契约是一个公共的、不可扩展的（final）类，包含定义列名和URI的常量。
+ * 编写良好的客户端只依赖于契约中的常量。
  */
 public final class NotePad {
+    // 将常量提升为公共，以便内部类访问
+    public static final String SCHEME = "content://";
     public static final String AUTHORITY = "com.google.provider.NotePad";
 
-    // This class cannot be instantiated
+    // 待办事项相关常量
+    public static final int TODO_STATUS_NOT_STARTED = 0;
+    public static final int TODO_STATUS_COMPLETED = 1;
+
+    public static final int TODO_PRIORITY_LOW = 0;
+    public static final int TODO_PRIORITY_MEDIUM = 1;
+    public static final int TODO_PRIORITY_HIGH = 2;
+
+    public static final int TYPE_NOTE = 0;
+    public static final int TYPE_TODO = 1;
+
+    // 此类无法被实例化
     private NotePad() {
     }
 
     /**
-     * Notes table contract
+     * Notes表的契约
      */
     public static final class Notes implements BaseColumns {
 
-        // This class cannot be instantiated
+        // 此类无法被实例化
         private Notes() {}
 
         /**
-         * The table name offered by this provider
+         * 此提供器提供的表名
          */
         public static final String TABLE_NAME = "notes";
 
         /*
-         * URI definitions
+         * URI定义
          */
 
         /**
-         * The scheme part for this provider's URI
-         */
-        private static final String SCHEME = "content://";
-
-        /**
-         * Path parts for the URIs
-         */
-
-        /**
-         * Path part for the Notes URI
+         * Notes URI的路径部分
          */
         private static final String PATH_NOTES = "/notes";
 
         /**
-         * Path part for the Note ID URI
+         * Note ID URI的路径部分
          */
         private static final String PATH_NOTE_ID = "/notes/";
 
         /**
-         * 0-relative position of a note ID segment in the path part of a note ID URI
+         * 在Note ID URI的路径部分中，笔记ID段的相对位置（从0开始）
          */
         public static final int NOTE_ID_PATH_POSITION = 1;
 
         /**
-         * Path part for the Live Folder URI
+         * Live Folder URI的路径部分
          */
         private static final String PATH_LIVE_FOLDER = "/live_folders/notes";
 
         /**
-         * The content:// style URL for this table
+         * 待办事项URI的路径部分
+         */
+        private static final String PATH_TODOS = "/todos";
+
+        /**
+         * 此表的内容URI
          */
         public static final Uri CONTENT_URI =  Uri.parse(SCHEME + AUTHORITY + PATH_NOTES);
 
         /**
-         * The content URI base for a single note. Callers must
-         * append a numeric note id to this Uri to retrieve a note
+         * 单条笔记的内容URI基础。调用者必须在此Uri后附加数字笔记ID来检索笔记
          */
         public static final Uri CONTENT_ID_URI_BASE
-            = Uri.parse(SCHEME + AUTHORITY + PATH_NOTE_ID);
+                = Uri.parse(SCHEME + AUTHORITY + PATH_NOTE_ID);
 
         /**
-         * The content URI match pattern for a single note, specified by its ID. Use this to match
-         * incoming URIs or to construct an Intent.
+         * 单条笔记（由其ID指定）的内容URI匹配模式。用于匹配传入的URI或构造Intent
          */
         public static final Uri CONTENT_ID_URI_PATTERN
-            = Uri.parse(SCHEME + AUTHORITY + PATH_NOTE_ID + "/#");
+                = Uri.parse(SCHEME + AUTHORITY + PATH_NOTE_ID + "/#");
 
         /**
-         * The content Uri pattern for a notes listing for live folders
+         * Live Folders笔记列表的内容Uri模式
          */
         public static final Uri LIVE_FOLDER_URI
-            = Uri.parse(SCHEME + AUTHORITY + PATH_LIVE_FOLDER);
+                = Uri.parse(SCHEME + AUTHORITY + PATH_LIVE_FOLDER);
+
+        /**
+         * 待办事项列表的内容URI
+         */
+        public static final Uri TODO_URI
+                = Uri.parse(SCHEME + AUTHORITY + PATH_TODOS);
 
         /*
-         * MIME type definitions
+         * MIME类型定义
          */
 
         /**
-         * The MIME type of {@link #CONTENT_URI} providing a directory of notes.
+         * 提供笔记目录的{@link #CONTENT_URI}的MIME类型
          */
         public static final String CONTENT_TYPE = "vnd.android.cursor.dir/vnd.google.note";
 
         /**
-         * The MIME type of a {@link #CONTENT_URI} sub-directory of a single
-         * note.
+         * 单条笔记的{@link #CONTENT_URI}子目录的MIME类型
          */
         public static final String CONTENT_ITEM_TYPE = "vnd.android.cursor.item/vnd.google.note";
 
         /**
-         * The default sort order for this table
+         * 此表的默认排序顺序
          */
         public static final String DEFAULT_SORT_ORDER = "modified DESC";
 
+        /**
+         * 待办事项默认排序顺序：先按截止日期，再按优先级
+         */
+        public static final String TODO_DEFAULT_SORT_ORDER =
+                "todo_due_date ASC, todo_priority DESC, modified DESC";
+
         /*
-         * Column definitions
+         * 列定义
          */
 
         /**
-         * Column name for the title of the note
-         * <P>Type: TEXT</P>
+         * 笔记标题的列名
+         * <P>类型：TEXT</P>
          */
         public static final String COLUMN_NAME_TITLE = "title";
 
         /**
-         * Column name of the note content
-         * <P>Type: TEXT</P>
+         * 笔记内容的列名
+         * <P>类型：TEXT</P>
          */
         public static final String COLUMN_NAME_NOTE = "note";
 
         /**
-         * Column name for the creation timestamp
-         * <P>Type: INTEGER (long from System.curentTimeMillis())</P>
+         * 创建时间戳的列名
+         * <P>类型：INTEGER（来自System.curentTimeMillis()的长整型）</P>
          */
         public static final String COLUMN_NAME_CREATE_DATE = "created";
 
         /**
-         * Column name for the modification timestamp
-         * <P>Type: INTEGER (long from System.curentTimeMillis())</P>
+         * 修改时间戳的列名
+         * <P>类型：INTEGER（来自System.curentTimeMillis()的长整型）</P>
          */
         public static final String COLUMN_NAME_MODIFICATION_DATE = "modified";
+
+        /**
+         * 分类ID的列名 (外键，指向categories表的_ID)
+         * <P>类型：INTEGER</P>
+         */
+        public static final String COLUMN_NAME_CATEGORY_ID = "category_id";
+
+        /**
+         * 是否为待办事项的列名
+         * <P>类型：INTEGER (0: 普通笔记, 1: 待办事项)</P>
+         */
+        public static final String COLUMN_NAME_IS_TODO = "is_todo";
+
+        /**
+         * 待办状态的列名
+         * <P>类型：INTEGER (0: 未完成, 1: 已完成)</P>
+         */
+        public static final String COLUMN_NAME_TODO_STATUS = "todo_status";
+
+        /**
+         * 待办优先级的列名
+         * <P>类型：INTEGER (0: 低, 1: 中, 2: 高)</P>
+         */
+        public static final String COLUMN_NAME_TODO_PRIORITY = "todo_priority";
+
+        /**
+         * 待办截止日期的列名
+         * <P>类型：INTEGER（时间戳，0表示无截止日期）</P>
+         */
+        public static final String COLUMN_NAME_TODO_DUE_DATE = "todo_due_date";
+    }
+
+    /**
+     * Categories表的契约
+     */
+    public static final class Categories implements BaseColumns {
+
+        // 此类无法被实例化
+        private Categories() {}
+
+        /**
+         * 此提供器提供的表名
+         */
+        public static final String TABLE_NAME = "categories";
+
+        /*
+         * URI定义
+         */
+
+        /**
+         * Categories URI的路径部分
+         */
+        private static final String PATH_CATEGORIES = "/categories";
+
+        /**
+         * Category ID URI的路径部分
+         */
+        private static final String PATH_CATEGORY_ID = "/categories/";
+
+        /**
+         * 在Category ID URI的路径部分中，分类ID段的相对位置（从0开始）
+         */
+        public static final int CATEGORY_ID_PATH_POSITION = 1;
+
+        /**
+         * 此表的内容URI
+         */
+        public static final Uri CONTENT_URI =  Uri.parse(SCHEME + AUTHORITY + PATH_CATEGORIES);
+
+        /**
+         * 单个分类的内容URI基础。调用者必须在此Uri后附加数字分类ID来检索分类
+         */
+        public static final Uri CONTENT_ID_URI_BASE
+                = Uri.parse(SCHEME + AUTHORITY + PATH_CATEGORY_ID);
+
+        /**
+         * 单个分类（由其ID指定）的内容URI匹配模式。用于匹配传入的URI或构造Intent
+         */
+        public static final Uri CONTENT_ID_URI_PATTERN
+                = Uri.parse(SCHEME + AUTHORITY + PATH_CATEGORY_ID + "/#");
+
+        /*
+         * MIME类型定义
+         */
+
+        /**
+         * 提供分类目录的{@link #CONTENT_URI}的MIME类型
+         */
+        public static final String CONTENT_TYPE = "vnd.android.cursor.dir/vnd.google.category";
+
+        /**
+         * 单个分类的{@link #CONTENT_URI}子目录的MIME类型
+         */
+        public static final String CONTENT_ITEM_TYPE = "vnd.android.cursor.item/vnd.google.category";
+
+        /*
+         * 列定义
+         */
+
+        /**
+         * 分类名称的列名
+         * <P>类型：TEXT</P>
+         */
+        public static final String COLUMN_NAME_CATEGORY_NAME = "name";
+
+        /**
+         * 创建时间戳的列名
+         * <P>类型：INTEGER（来自System.curentTimeMillis()的长整型）</P>
+         */
+        public static final String COLUMN_NAME_CREATE_DATE = "created";
     }
 }

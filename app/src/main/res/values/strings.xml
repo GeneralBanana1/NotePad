@@ -4,9 +4,9 @@
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
      You may obtain a copy of the License at
-  
+
           http://www.apache.org/licenses/LICENSE-2.0
-  
+
      Unless required by applicable law or agreed to in writing, software
      distributed under the License is distributed on an "AS IS" BASIS,
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -31,6 +31,9 @@
     <string name="menu_copy">Copy</string>
     <string name="menu_paste">Paste</string>
 
+    <string name="search_results">搜索结果</string>
+    <string name="search_hint">搜索笔记标题或内容...</string>
+
     <string name="button_ok">OK</string>
     <string name="text_title">Title:</string>
 
@@ -40,4 +43,44 @@
     <string name="error_title">Error</string>
     <string name="error_message">Error loading note</string>
     <string name="nothing_to_save">There is nothing to save</string>
+
+    <!-- 新增：分类管理相关字符串 -->
+    <string name="menu_categories">分类管理</string>
+    <string name="title_categories">分类管理</string>
+    <string name="add_category">添加分类</string>
+    <string name="edit_category">编辑分类</string>
+    <string name="delete_category">删除分类</string>
+    <string name="category_name_hint">请输入分类名称</string>
+    <string name="category_name_empty">分类名称不能为空</string>
+    <string name="category_add_success">分类添加成功</string>
+    <string name="category_update_success">分类更新成功</string>
+    <string name="category_delete_success">分类删除成功</string>
+    <string name="delete_category_confirm">确定要删除这个分类吗？</string>
+    <string name="delete_category_with_notes">有笔记正在使用这个分类，删除将把这些笔记移动到默认分类。确定要删除吗？</string>
+    <string name="default_category">默认</string>
+
+    <!-- 分类筛选相关字符串 -->
+    <string name="filter_by_category">按分类筛选</string>
+    <string name="clear_filter">清除筛选</string>
+    <string name="all_categories">全部分类</string>
+    <string name="filter_current">当前筛选: %1$s</string>
+    <string name="no_filter">无筛选</string>
+    <!-- 待办功能相关字符串 -->
+    <string name="filter_todo">待办事项</string>
+    <string name="todo_priority_low">低优先级</string>
+    <string name="todo_priority_medium">中优先级</string>
+    <string name="todo_priority_high">高优先级</string>
+
+    <!-- 待办优先级数组 -->
+    <string-array name="todo_priority_array">
+        <item>@string/todo_priority_low</item>
+        <item>@string/todo_priority_medium</item>
+        <item>@string/todo_priority_high</item>
+    </string-array>
+
+    <!-- 其他字符串 -->
+    <string name="todo_due_date">截止日期</string>
+    <string name="no_due_date">无截止日期</string>
+    <string name="due_date_hint">选择日期</string>
+
 </resources>

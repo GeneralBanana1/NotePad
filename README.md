@@ -38,7 +38,7 @@
 
 ### 1.时间显示
 
-![image-20251208220356617](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208220356617.png)
+![image-20251208220356617](md/image-20251208220356617.png)
 
 **核心代码：**
 
@@ -114,9 +114,9 @@ int[] viewIDs = {
 
 **点击搜索按钮会展开搜索框，支持模糊搜索**
 
-![image-20251208222529649](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208222529649.png)
+![image-20251208222529649](md/image-20251208222529649.png)
 
-![image-20251208222551158](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208222551158.png)
+![image-20251208222551158](md/image-20251208222551158.png)
 
 **若有文字点击叉键则清空输入框，无文字则清空搜索重载默认数据**
 
@@ -244,31 +244,31 @@ private void clearSearch() {
 
 **主界面点击额外菜单可进入分类管理界面**
 
-![image-20251208223047980](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223047980.png)
+![image-20251208223047980](md/image-20251208223047980.png)
 
 **分类管理内自带操作说明，可对分类进行增删查改操作，系统自带默认分类，默认分类不可删除**
 
-![image-20251208223134683](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223134683.png)
+![image-20251208223134683](md/image-20251208223134683.png)
 
-![image-20251208223124317](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223124317.png)
+![image-20251208223124317](md/image-20251208223124317.png)
 
 **点击红框处可退出回主界面**
 
-![image-20251208223221405](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223221405.png)
+![image-20251208223221405](md/image-20251208223221405.png)
 
 **笔记内有下拉框可以选择分类**
 
-![image-20251208223325357](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223325357.png)
+![image-20251208223325357](md/image-20251208223325357.png)
 
 **可以按分类筛选**
 
-![image-20251208223301595](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223301595.png)
+![image-20251208223301595](md/image-20251208223301595.png)
 
-![image-20251208223359521](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223359521.png)
+![image-20251208223359521](md/image-20251208223359521.png)
 
 **筛选后在菜单显示清除筛选选项点击清除筛选**
 
-![image-20251208223423764](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208223423764.png)
+![image-20251208223423764](md/image-20251208223423764.png)
 
 
 
@@ -979,17 +979,17 @@ public boolean onPrepareOptionsMenu(Menu menu) {
 
 **在新建或编辑时可以选择是否为待办事项**
 
-![image-20251208224619539](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208224619539.png)
+![image-20251208224619539](md/image-20251208224619539.png)
 
 **可进行是否为待办事项的筛选，可同时进行分类筛选**
 
-![image-20251208224643032](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208224643032.png)
+![image-20251208224643032](md/image-20251208224643032.png)
 
 **当待办已完成时待办筛选不会显示**
 
-![image-20251208224722329](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208224722329.png)
+![image-20251208224722329](md/image-20251208224722329.png)
 
-![image-20251208224712085](C:\Users\15814\AppData\Roaming\Typora\typora-user-images\image-20251208224712085.png)
+![image-20251208224712085](md/image-20251208224712085.png)
 
 
 
